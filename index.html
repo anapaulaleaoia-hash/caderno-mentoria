@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de Mentoria</title>
+<meta name="description" content="Um guia prático para organizar seus objetivos, reconhecer suas habilidades, construir sua presença profissional e tirar seus planos do papel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ameixa:#4B0F50; --marinho:#1B1B4F; --champagne:#FFF4E1; --pessego:#F9C6A8;
+  --lilas:#B388FF; --lavanda:#E6D9F2; --rosa:#E596B5; --salvia:#A7BFA7;
+  --cinza:#E8E8EF; --branco:#FFFDF9;
+  --bg:var(--champagne); --surface:var(--branco); --text:var(--marinho); --title:var(--ameixa);
+  --muted:#4d4d72; --line:#e3d6c4; --box:var(--lavanda); --mark:var(--pessego);
+  --radius:14px; --maxw:960px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16132a; --surface:#201c38; --text:#ece8f6; --title:#e3b8ea; --muted:#b4aecb;
+    --line:#3a3458; --box:#2c2548; --mark:#7a3f5e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16132a; --surface:#201c38; --text:#ece8f6; --title:#e3b8ea; --muted:#b4aecb;
+  --line:#3a3458; --box:#2c2548; --mark:#7a3f5e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:76px}
+body{margin:0; background:var(--bg); color:var(--text); font:17px/1.6 "Source Sans 3",system-ui,sans-serif; -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif; color:var(--title); line-height:1.2; margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,6vw,3.4rem); letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.6vw,2.05rem); letter-spacing:-.01em}
+h3{font-size:1.15rem; margin-top:2rem}
+p{margin:0 0 1em}
+a{color:var(--title)}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+.eyebrow{font:500 .76rem/1 "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:.9rem; display:block}
+.mark{background:linear-gradient(transparent 55%, var(--mark) 55%); padding:0 .1em}
+
+/* Topo */
+.hero{padding:56px 0 40px; border-bottom:2px solid var(--lilas)}
+.hero .lede{font-size:1.2rem; max-width:52ch}
+.pillars{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none}
+.pillars li{font:500 .74rem/1 "IBM Plex Mono",monospace; letter-spacing:.1em; padding:8px 12px; border:1.5px solid var(--lilas); border-radius:999px}
+
+/* Navegação */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; color:var(--text); font-size:.92rem; padding:7px 12px; border-radius:999px; white-space:nowrap}
+.nav a b{font-family:"IBM Plex Mono",monospace; font-weight:500; color:var(--muted); margin-right:4px}
+.nav a:hover{background:var(--box)}
+.nav a.active{background:var(--title); color:var(--bg)}
+.nav a.active b{color:inherit}
+
+/* Barra de ferramentas */
+.tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:26px 0 0}
+.tools small{color:var(--muted); margin-right:auto}
+button,.btn{font:600 .9rem "Source Sans 3",sans-serif; color:var(--text); background:var(--surface); border:1.5px solid var(--line); border-radius:999px; padding:8px 14px; cursor:pointer}
+button:hover{border-color:var(--lilas)}
+button.primary{background:var(--title); color:var(--bg); border-color:var(--title)}
+
+/* Seções */
+section{padding:56px 0 24px; border-bottom:1px dashed var(--line)}
+section:last-of-type{border-bottom:0}
+.intro{font-size:1.1rem; max-width:62ch}
+
+.steps{counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px}
+.steps li{counter-increment:s; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+.steps li::before{content:counter(s,decimal-leading-zero); display:block; font:500 .8rem "IBM Plex Mono",monospace; color:var(--lilas); margin-bottom:6px}
+
+.callout{background:var(--box); border-left:4px solid var(--lilas); border-radius:0 var(--radius) var(--radius) 0; padding:14px 18px; margin:18px 0}
+.callout p:last-child{margin:0}
+.example{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin:18px 0}
+.example .eyebrow{color:var(--title)}
+.example p:last-child{margin:0}
+
+/* Tabelas preenchíveis */
+.table-wrap{overflow-x:auto; margin:14px 0 6px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+table{width:100%; border-collapse:collapse; font-size:.95rem}
+th{font:600 .82rem/1.3 Sora,sans-serif; text-align:left; color:var(--title); background:var(--box); padding:10px 12px; vertical-align:bottom}
+td{padding:8px 12px; border-top:1px solid var(--line); vertical-align:top}
+td.ck{text-align:center; width:84px}
+td textarea{width:100%; min-height:42px; resize:vertical; border:1px solid transparent; border-radius:8px; background:color-mix(in srgb,var(--box) 45%,transparent); color:var(--text); font:inherit; padding:7px 9px; line-height:1.4}
+td textarea:focus{outline:none; border-color:var(--lilas); background:var(--surface)}
+input[type=checkbox]{width:20px; height:20px; accent-color:var(--ameixa); cursor:pointer}
+.note{font-size:.9rem; color:var(--muted); margin:6px 2px 0}
+.add-row{margin:8px 0 0; font-size:.85rem; padding:6px 12px}
+
+/* Listas de verificação */
+.checklist{list-style:none; padding:0; margin:14px 0}
+.checklist li{display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line)}
+.checklist label{cursor:pointer}
+.checklist input{flex:none; margin-top:3px}
+.checklist input:checked + label{text-decoration:line-through; color:var(--muted)}
+
+/* Progresso */
+.progress{display:flex; align-items:center; gap:10px; margin:12px 0 0; font:500 .78rem "IBM Plex Mono",monospace; color:var(--muted)}
+.progress .bar{flex:1; height:6px; background:var(--cinza); border-radius:99px; overflow:hidden; max-width:260px}
+.progress .bar i{display:block; height:100%; width:0; background:var(--ameixa); transition:width .3s}
+:root[data-theme="dark"] .progress .bar i{background:var(--lilas)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .progress .bar i{background:var(--lilas)}}
+
+/* Modelos de mensagem */
+.models{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0}
+.model{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column}
+.model p{flex:1}
+.model button{align-self:flex-start}
+
+/* Eventos */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+.card h4{font:600 1rem Sora,sans-serif; color:var(--title); margin:0 0 6px}
+.card p{margin:0; font-size:.95rem}
+
+.questions{padding-left:1.2em}
+.questions li{margin:.3em 0}
+
+.commit textarea{width:100%; min-height:110px; border:1.5px solid var(--lilas); border-radius:var(--radius); background:var(--surface); color:var(--text); font:1.05rem/1.5 "Source Sans 3",sans-serif; padding:14px}
+.sign{display:flex; flex-wrap:wrap; gap:14px; margin-top:12px}
+.sign label{display:flex; flex-direction:column; font-size:.85rem; color:var(--muted); flex:1 1 220px}
+.sign input{border:0; border-bottom:1.5px solid var(--line); background:transparent; color:var(--text); font:inherit; padding:6px 2px}
+.sign input:focus{outline:none; border-color:var(--lilas)}
+
+.closing p{font-size:1.15rem; max-width:58ch}
+.closing .big{font-family:Sora,sans-serif; font-size:clamp(1.3rem,3vw,1.7rem); color:var(--title); line-height:1.35; margin-top:1.4em}
+
+footer{padding:40px 0 60px; font:500 .74rem "IBM Plex Mono",monospace; letter-spacing:.12em; color:var(--muted); text-align:center}
+
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(120px); background:var(--marinho); color:#fff; padding:10px 18px; border-radius:999px; font-size:.9rem; transition:transform .25s; z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Celular: tabelas viram cartões */
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:36px 0 28px}
+  table.stack thead{display:none}
+  table.stack, table.stack tbody, table.stack tr, table.stack td{display:block; width:100%}
+  table.stack tr{padding:10px 4px; border-top:1px solid var(--line)}
+  table.stack tr:first-child{border-top:0}
+  table.stack td{border:0; padding:4px 10px}
+  table.stack td::before{content:attr(data-label); display:block; font:600 .74rem Sora,sans-serif; color:var(--title); margin-bottom:3px}
+  table.stack td.ck{text-align:left; width:auto; display:flex; align-items:center; gap:10px}
+  table.stack td.ck::before{margin:0}
+  table.stack td.lead{font-weight:700}
+  table.stack td.lead::before{display:none}
+}
+
+@media print{
+  .nav,.tools,.add-row,.model button,.toast{display:none!important}
+  :root{--bg:#fff; --surface:#fff}
+  body{font-size:11pt}
+  section{break-inside:auto; padding:24px 0}
+  h2{break-after:avoid}
+  .table-wrap{overflow:visible}
+  td textarea{border:0; background:none; min-height:28px; resize:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Programa de mentoria</span>
+    <h1>Caderno de <span class="mark">Mentoria</span></h1>
+    <p class="lede"><strong>Sua vida, suas escolhas, seus próximos passos.</strong> Um guia prático para organizar seus objetivos, reconhecer suas habilidades, construir sua presença profissional e tirar seus planos do papel.</p>
+    <ul class="pillars"><li>AUTOCONHECIMENTO</li><li>PLANEJAMENTO</li><li>CARREIRA</li><li>AÇÃO</li></ul>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções do caderno">
+  <div class="wrap">
+    <a href="#comecar"><b>00</b>Começar</a>
+    <a href="#sonhos"><b>01</b>Sonhos e objetivos</a>
+    <a href="#posicionamento"><b>02</b>Posicionamento</a>
+    <a href="#rede"><b>03</b>Rede de contatos</a>
+    <a href="#conversas"><b>04</b>Conversas</a>
+    <a href="#negocio"><b>05</b>Negócio</a>
+    <a href="#plano"><b>06</b>Plano de ação</a>
+    <a href="#progresso"><b>07</b>Progresso</a>
+    <a href="#continuidade"><b>08</b>Continuidade</a>
+    <a href="#compromisso"><b>09</b>Compromisso</a>
+    <a href="#reflexao"><b>10</b>Reflexão</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 00 -->
+<section id="comecar">
+  <span class="eyebrow">Boas-vindas</span>
+  <h2>Como usar este caderno</h2>
+  <p class="intro">Este caderno reúne os principais exercícios da mentoria para você continuar usando depois que o programa terminar.</p>
+  <p>Não precisa preencher tudo de uma vez. Reserve tempo para refletir, escrever, rever suas escolhas e, principalmente, executar as ações que definir.</p>
+  <h3>A proposta é que você termine este processo sabendo:</h3>
+  <ol class="steps">
+    <li>O que deseja conquistar.</li>
+    <li>Como quer se apresentar profissionalmente.</li>
+    <li>Quem pode contribuir com seu crescimento.</li>
+    <li>O que fará nos próximos 90 dias.</li>
+  </ol>
+  <div class="callout">
+    <p><strong>Você pode preencher direto nesta página.</strong> O que você escrever fica salvo só neste navegador, neste aparelho. Ninguém mais vê. Para guardar uma cópia, use “Imprimir / salvar PDF” ou “Baixar minhas respostas”.</p>
+  </div>
+  <div class="tools">
+    <small id="saved">Suas respostas são salvas automaticamente.</small>
+    <button class="primary" onclick="window.print()">Imprimir / salvar PDF</button>
+    <button id="export">Baixar minhas respostas</button>
+    <button id="import">Carregar respostas</button>
+    <button id="clear">Apagar tudo</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="sonhos">
+  <span class="eyebrow">Etapa 01</span>
+  <h2>Sonhos e objetivos</h2>
+  <p class="intro">Em meio às responsabilidades, muitas pessoas deixam de pensar nos próprios sonhos. Antes de pensar em dinheiro, tempo ou dificuldades, escreva o que gostaria de viver, aprender, conquistar, conhecer ou mudar. Não filtre neste primeiro momento.</p>
+
+  <h3>Minha lista de sonhos</h3>
+  <div class="table-wrap"><table class="stack" id="t-sonhos" data-empty="4" data-addable>
+    <thead><tr><th>Meu sonho</th><th>Categoria</th><th>Prazo desejado</th><th>Por que quero realizar?</th><th>Prioridade</th></tr></thead><tbody></tbody>
+  </table></div>
+  <p class="note"><strong>Categorias:</strong> pessoal, profissional, financeiro, experiências, saúde, família ou outras. <strong>Prazos:</strong> até 3 meses, de 3 a 6 meses, de 6 a 12 meses ou mais de 1 ano. Nem todos os sonhos precisam ser realizados ao mesmo tempo.</p>
+
+  <h3>Transformando sonhos em objetivos</h3>
+  <p>Um sonho é uma intenção. Um objetivo precisa de direção, prazo e uma forma de acompanhar o progresso.</p>
+  <div class="example">
+    <span class="eyebrow">Exemplo</span>
+    <p><strong>Sonho:</strong> trabalhar em uma área que me dê mais satisfação.</p>
+    <p><strong>Objetivo:</strong> nos próximos 90 dias, conhecer melhor a área de gestão de projetos, conversar com três profissionais que atuam nela e concluir um curso introdutório.</p>
+  </div>
+
+  <h3>Meus três objetivos prioritários</h3>
+  <p>Escolha no máximo três objetivos para os próximos 90 dias. Os demais sonhos continuam na sua lista, aguardando o momento de serem priorizados.</p>
+  <div class="table-wrap"><table class="stack" id="t-objetivos">
+    <thead><tr><th>Objetivo</th><th>O que quero conquistar?</th><th>Por que isso é importante para mim?</th><th>Como saberei que alcancei?</th><th>Prazo</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Objetivo 1</td><td class="in"></td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">Objetivo 2</td><td class="in"></td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">Objetivo 3</td><td class="in"></td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 02 -->
+<section id="posicionamento">
+  <span class="eyebrow">Etapa 02</span>
+  <h2>Meu posicionamento profissional</h2>
+  <p class="intro">O LinkedIn é sua apresentação profissional. Seu perfil deve ajudar alguém a entender rapidamente quem você é, o que sabe fazer, que experiências possui, que problemas consegue resolver e em que direção deseja seguir.</p>
+  <div class="callout"><p>Um perfil atualizado não garante uma oportunidade. Ele facilita que as pessoas entendam seu trabalho, encontrem seu perfil e iniciem conversas.</p></div>
+
+  <h3>Checklist do perfil</h3>
+  <div class="table-wrap"><table class="stack" id="t-perfil">
+    <thead><tr><th>Ação</th><th>Feito</th><th>Data de conclusão</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Foto profissional compatível com minha área</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Capa preenchida e coerente com meu perfil</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Título profissional que explica minha atuação</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Seção Sobre escrita de forma clara</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Experiências atualizadas</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Competências relevantes incluídas</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Projetos e resultados que posso comprovar</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Cursos e certificações relevantes</td><td class="ck"></td><td class="in"></td></tr>
+      <tr><td class="lead">Informações de contato atualizadas</td><td class="ck"></td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="progress" data-for="t-perfil"><span class="bar"><i></i></span><span class="txt"></span></div>
+
+  <h3>Construção da minha bio</h3>
+  <p>Sua bio não deve ser apenas uma lista de cargos. Ela apresenta sua trajetória, suas competências e sua direção profissional.</p>
+  <div class="table-wrap"><table class="stack" id="t-bio">
+    <thead><tr><th>Etapa</th><th>Pergunta orientadora</th><th>Minha resposta</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Quem sou</td><td>Qual é minha área e minha experiência?</td><td class="in"></td></tr>
+      <tr><td class="lead">O que faço</td><td>Quais atividades, projetos ou problemas fazem parte do meu trabalho?</td><td class="in"></td></tr>
+      <tr><td class="lead">Competências</td><td>Quais habilidades me diferenciam?</td><td class="in"></td></tr>
+      <tr><td class="lead">Resultados</td><td>Que projetos ou resultados posso apresentar?</td><td class="in"></td></tr>
+      <tr><td class="lead">Direção</td><td>Que oportunidades desejo encontrar?</td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="example">
+    <span class="eyebrow">Exemplo de bio (fictício)</span>
+    <p><strong>Profissional de Gestão de Projetos | Processos | Tecnologia</strong></p>
+    <p>Atuo na gestão de projetos e processos, conectando equipes, organização e objetivos de negócio. Tenho experiência no acompanhamento de atividades, organização de demandas e construção de soluções para melhorar a rotina de trabalho.</p>
+    <p>Ao longo da minha trajetória, desenvolvi habilidades de comunicação, planejamento, colaboração e resolução de problemas. Atualmente, busco ampliar meus conhecimentos em gestão de projetos e participar de iniciativas que contribuam para o desenvolvimento de equipes e resultados organizacionais.</p>
+    <p class="note">Adapte a estrutura às suas experiências e não inclua competências ou resultados que não consiga demonstrar.</p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="rede">
+  <span class="eyebrow">Etapa 03</span>
+  <h2>Construindo minha rede de contatos</h2>
+  <p class="intro">Networking é relacionamento. Construir uma rede não significa pedir emprego a todas as pessoas que conhece: é trocar informações, aprender sobre mercados, participar de projetos e manter relações ao longo do tempo.</p>
+  <p>A conexão deve ter contexto: a pessoa precisa saber por que você está entrando em contato e o que vocês têm em comum.</p>
+
+  <h3>Quem faz parte da minha rede?</h3>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Grupo</th><th>Objetivo da conexão</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Ex-colegas e antigos gestores</td><td>Retomar relações e trocar experiências</td></tr>
+      <tr><td class="lead">Profissionais da minha área</td><td>Aprender sobre mercado e atuação</td></tr>
+      <tr><td class="lead">Recrutadores</td><td>Conhecer processos e competências procuradas</td></tr>
+      <tr><td class="lead">Lideranças</td><td>Entender áreas, empresas e oportunidades</td></tr>
+      <tr><td class="lead">Especialistas</td><td>Acompanhar conteúdos e aprender</td></tr>
+      <tr><td class="lead">Pessoas com interesses em comum</td><td>Desenvolver relações e projetos</td></tr>
+      <tr><td class="lead">Comunidades, eventos e grupos de estudo</td><td>Aprender, colaborar e ser lembrado(a)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Eventos, comunidades e conteúdo</h3>
+  <p>Eventos são uma das formas mais naturais de criar conexões, porque a conversa já começa com um assunto em comum. Participe com um objetivo: o que quero aprender e quem quero conhecer.</p>
+  <div class="cards">
+    <div class="card"><h4>Hackathon</h4><p>Resolva um problema real em equipe e sob prazo. Mostra na prática como você pensa e colabora, e gera um projeto para o portfólio.</p></div>
+    <div class="card"><h4>Bootcamp</h4><p>Aprenda com mão na massa e conheça pessoas em transição e instrutores da área.</p></div>
+    <div class="card"><h4>Palestras e meetups</h4><p>Acompanhe tendências e converse com palestrantes e participantes no intervalo ou depois, pelo LinkedIn.</p></div>
+    <div class="card"><h4>Eventos e conferências</h4><p>Conheça empresas, lideranças e recrutadores. Leve uma apresentação curta sobre você.</p></div>
+    <div class="card"><h4>Podcasts</h4><p>Aprenda a linguagem da área. Comente episódios, sugira temas e, com o tempo, participe como convidado(a).</p></div>
+    <div class="card"><h4>Lives</h4><p>Faça perguntas no chat, interaja com quem apresenta e conecte-se depois citando a live.</p></div>
+  </div>
+
+  <h3>Meus próximos eventos</h3>
+  <div class="table-wrap"><table class="stack" id="t-eventos" data-empty="3" data-addable>
+    <thead><tr><th>Evento</th><th>Tipo</th><th>Data</th><th>O que quero aprender / quem quero conhecer</th><th>Próximo passo depois do evento</th></tr></thead><tbody></tbody>
+  </table></div>
+  <div class="callout"><p>Depois de um evento, conecte-se em até 48 horas com uma mensagem que cite o contexto: “Nos conhecemos no [evento], gostei da sua fala sobre [tema]”.</p></div>
+
+  <h3>Minha lista de conexões estratégicas</h3>
+  <div class="table-wrap"><table class="stack" id="t-conexoes" data-empty="5" data-addable>
+    <thead><tr><th>Nome</th><th>Empresa / área</th><th>Tipo de conexão</th><th>Por que quero me conectar?</th><th>Próxima ação</th><th>Status</th></tr></thead><tbody></tbody>
+  </table></div>
+  <p class="note">Continue a lista até mapear de 20 a 30 contatos. Priorize pessoas com quem exista um motivo real para conversar.</p>
+
+  <h3>Acompanhamento das minhas conexões</h3>
+  <div class="table-wrap"><table class="stack" id="t-acompanhamento" data-empty="3" data-addable data-ck="2">
+    <thead><tr><th>Nome</th><th>Data do contato</th><th>Mensagem enviada</th><th>Resposta</th><th>Próximo passo</th><th>Data de retorno</th></tr></thead><tbody></tbody>
+  </table></div>
+</section>
+
+<!-- 04 -->
+<section id="conversas">
+  <span class="eyebrow">Etapa 04</span>
+  <h2>Como iniciar conversas profissionais</h2>
+  <p class="intro">Uma mensagem profissional não precisa ser complicada. O ideal é ser breve, demonstrar interesse e deixar claro o motivo do contato. Copie um modelo e personalize.</p>
+  <div class="models">
+    <div class="model"><span class="eyebrow">Modelo 1 · Retomando uma relação</span><p>Oi, [nome], tudo bem? Faz um tempo que não conversamos e resolvi retomar o contato. Estou organizando meus próximos passos profissionais e lembrei de você. Gostaria de saber como estão as coisas por aí e trocar algumas ideias quando tiver oportunidade.</p><button class="copy">Copiar mensagem</button></div>
+    <div class="model"><span class="eyebrow">Modelo 2 · Conectando com alguém da área</span><p>Olá, [nome]. Vi sua atuação em [área ou tema] e achei interessante o seu trabalho. Tenho experiência em [área] e estou buscando ampliar minhas trocas com profissionais desse segmento. Será um prazer acompanhar suas publicações e trocar experiências.</p><button class="copy">Copiar mensagem</button></div>
+    <div class="model"><span class="eyebrow">Modelo 3 · Pedindo uma conversa</span><p>Oi, [nome], tudo bem? Estou estudando possibilidades na área de [área ou objetivo] e vi que você tem experiência nesse campo. Gostaria de conhecer um pouco da sua visão sobre o mercado e as competências mais valorizadas atualmente. Você teria disponibilidade para uma conversa breve de 15 minutos?</p><button class="copy">Copiar mensagem</button></div>
+    <div class="model"><span class="eyebrow">Modelo 4 · Agradecendo uma conversa</span><p>Oi, [nome]. Obrigado pela conversa e por compartilhar sua experiência comigo. Gostei muito dos pontos que trouxe, principalmente sobre [assunto]. Vou considerar essas ideias nos meus próximos passos. Espero que possamos manter contato.</p><button class="copy">Copiar mensagem</button></div>
+  </div>
+
+  <h3>Antes de enviar qualquer mensagem</h3>
+  <ul class="checklist" id="l-enviar">
+    <li>Sei por que estou entrando em contato.</li>
+    <li>Personalizei a mensagem.</li>
+    <li>Consigo explicar meu objetivo sem fazer um pedido genérico.</li>
+    <li>Revisei o texto antes de enviar.</li>
+    <li>Estou preparado(a) para aceitar uma resposta ou a ausência de resposta.</li>
+  </ul>
+</section>
+
+<!-- 05 -->
+<section id="negocio">
+  <span class="eyebrow">Etapa 05</span>
+  <h2>Pensando no negócio antes de desenvolver</h2>
+  <p class="intro">Muitos projetos falham porque começam pela solução: um app, uma automação, um dashboard, uma ferramenta nova. Antes de desenvolver qualquer coisa, entenda quem tem o problema, qual é a dor e quanto ela custa. <strong>A tecnologia é o meio. O valor está no problema que você resolve.</strong></p>
+  <div class="callout"><p>Uma boa pergunta para guardar: <strong>“Se eu não construir nada, o que acontece?”</strong> Se a resposta for “nada muda”, talvez a dor não seja tão grande quanto parece.</p></div>
+
+  <h3>Perguntas antes de construir</h3>
+  <div class="table-wrap"><table class="stack" id="t-perguntas">
+    <thead><tr><th>Pergunta</th><th>Minha resposta</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Quem é o cliente ou usuário?</td><td class="in"></td></tr>
+      <tr><td class="lead">Qual dor ou problema essa pessoa enfrenta hoje?</td><td class="in"></td></tr>
+      <tr><td class="lead">Como ela resolve isso atualmente?</td><td class="in"></td></tr>
+      <tr><td class="lead">Quanto esse problema custa? (tempo, dinheiro, retrabalho, risco)</td><td class="in"></td></tr>
+      <tr><td class="lead">Quem decide, aprova ou paga pela solução?</td><td class="in"></td></tr>
+      <tr><td class="lead">Como saberei que o problema foi resolvido?</td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="example">
+    <span class="eyebrow">Exemplo</span>
+    <p><strong>Ideia inicial:</strong> “Quero criar um aplicativo de agendamento para a clínica.”</p>
+    <p><strong>Dor real:</strong> a clínica perde cerca de 20% das consultas porque pacientes faltam sem avisar.</p>
+    <p><strong>Solução mais simples:</strong> lembrete automático por WhatsApp 24 horas antes, com opção de remarcar.</p>
+    <p><strong>Indicador:</strong> reduzir as faltas para menos de 10% em 60 dias.</p>
+  </div>
+
+  <h3>Mapa da dor</h3>
+  <div class="table-wrap"><table class="stack" id="t-dor" data-empty="3" data-addable>
+    <thead><tr><th>Problema</th><th>Quem sente</th><th>Impacto no negócio</th><th>Como sei disso? (evidência)</th><th>Ideia de solução</th></tr></thead><tbody></tbody>
+  </table></div>
+
+  <h3>Antes de desenvolver, confirme</h3>
+  <ul class="checklist" id="l-desenvolver">
+    <li>Conversei com pelo menos três pessoas que sentem o problema.</li>
+    <li>Consigo descrever o problema sem citar a solução.</li>
+    <li>Sei como o problema é resolvido hoje e por que isso não basta.</li>
+    <li>Defini o menor teste possível: um protótipo, uma planilha, um processo manual ou uma conversa.</li>
+    <li>Defini um indicador de sucesso antes de começar.</li>
+  </ul>
+  <div class="callout"><p>Use a mesma lógica para apresentar seus projetos no LinkedIn e em entrevistas: <strong>problema, impacto, o que fiz, resultado.</strong> Isso mostra como você pensa, e não apenas o que sabe usar.</p></div>
+</section>
+
+<!-- 06 -->
+<section id="plano">
+  <span class="eyebrow">Etapa 06</span>
+  <h2>Meu plano de ação</h2>
+  <p class="intro">Um plano de ação precisa ser simples, realista e possível de acompanhar. Objetivos amplos como “conseguir um emprego”, “melhorar meu LinkedIn” ou “fazer networking” precisam ser traduzidos em tarefas.</p>
+  <div class="example">
+    <span class="eyebrow">Exemplo</span>
+    <p><strong>Objetivo:</strong> melhorar minha presença profissional.</p>
+    <p><strong>Ações:</strong> (1) atualizar meu LinkedIn até sexta-feira; (2) identificar 20 profissionais da minha área; (3) enviar cinco mensagens personalizadas por semana; (4) publicar um conteúdo sobre minha experiência até o final do mês; (5) revisar os resultados a cada 15 dias.</p>
+  </div>
+  <div class="table-wrap"><table class="stack" id="t-plano" data-empty="5" data-addable>
+    <thead><tr><th>Objetivo</th><th>Ação que preciso realizar</th><th>Recursos / apoio</th><th>Prazo</th><th>Como vou medir?</th><th>Status</th></tr></thead><tbody></tbody>
+  </table></div>
+  <p class="note"><strong>Status sugerido:</strong> Não iniciado, Em andamento, Concluído ou Replanejado.</p>
+
+  <h3>Meu planejamento de 90 dias</h3>
+  <div class="table-wrap"><table class="stack" id="t-90">
+    <thead><tr><th>Período</th><th>Foco</th><th>Prioridade</th><th>Ações previstas</th><th>Resultado esperado</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">1 a 30 dias</td><td>Início e organização</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">31 a 60 dias</td><td>Continuidade e desenvolvimento</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">61 a 90 dias</td><td>Conclusão e revisão</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 07 -->
+<section id="progresso">
+  <span class="eyebrow">Etapa 07</span>
+  <h2>Acompanhando meu progresso</h2>
+  <p class="intro">Planejar é importante. Acompanhar o que foi executado é o que permite ajustar o caminho. Reserve 15 minutos por semana para responder:</p>
+  <ul class="questions">
+    <li>O que eu planejei? O que consegui realizar?</li>
+    <li>O que não consegui, e por quê?</li>
+    <li>O que precisa ser ajustado?</li>
+    <li>Qual será minha prioridade na próxima semana?</li>
+  </ul>
+  <div class="callout"><p>Não use o acompanhamento para se punir por tarefas não realizadas. Use-o para entender o que aconteceu e decidir como seguir.</p></div>
+
+  <h3>Minha revisão de progresso</h3>
+  <div class="table-wrap"><table class="stack" id="t-revisao">
+    <thead><tr><th>Pergunta</th><th>30 dias</th><th>60 dias</th><th>90 dias</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">O que consegui realizar?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">O que aprendi?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">O que ficou pendente, e por quê?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">Quais dificuldades encontrei?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">O que mudou nos meus objetivos?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">O que preciso ajustar?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+      <tr><td class="lead">Qual será minha próxima prioridade?</td><td class="in"></td><td class="in"></td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 08 -->
+<section id="continuidade">
+  <span class="eyebrow">Etapa 08</span>
+  <h2>Meu compromisso comigo</h2>
+  <p class="intro">Esta é a parte mais importante do caderno. O trabalho da mentoria não termina no último encontro. A partir daqui, você é responsável por acompanhar suas decisões, manter seus objetivos visíveis e executar as ações que definiu.</p>
+
+  <h3>Checklist de continuidade</h3>
+  <div class="table-wrap"><table class="stack" id="t-continuidade">
+    <thead><tr><th>Ação</th><th>Semanal</th><th>Mensal</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Revisar meus objetivos e se as prioridades ainda fazem sentido</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Executar ao menos uma ação por objetivo prioritário</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Colocar as ações na agenda, com prazos realistas</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Atualizar meu plano de ação e replanejar o que ficou pendente</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Manter o LinkedIn atualizado (título, bio, projetos, resultados)</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Identificar uma competência para desenvolver</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Buscar cursos, experiências ou projetos ligados aos meus objetivos</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Identificar novas conexões e acompanhar meus contatos</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Enviar mensagens personalizadas ou retomar conversas</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Participar de um evento, hackathon, live, podcast ou comunidade da minha área</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Agradecer quem compartilhou experiências ou me ajudou</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Registrar aprendizados, conversas e próximos passos</td><td class="ck"></td><td class="ck"></td></tr>
+      <tr><td class="lead">Reconhecer meu progresso</td><td class="ck"></td><td class="ck"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="progress" data-for="t-continuidade"><span class="bar"><i></i></span><span class="txt"></span></div>
+
+  <h3>Meu acompanhamento semanal</h3>
+  <div class="table-wrap"><table class="stack" id="t-semanal" data-empty="12" data-ck="2" data-numbered>
+    <thead><tr><th>Semana</th><th>Principal ação</th><th>Realizada?</th><th>Próximo passo</th></tr></thead><tbody></tbody>
+  </table></div>
+</section>
+
+<!-- 09 -->
+<section id="compromisso">
+  <span class="eyebrow">Etapa 09</span>
+  <h2>Meu compromisso para os próximos 90 dias</h2>
+  <p class="intro">Não preciso resolver tudo hoje. Preciso saber o que quero, escolher minhas prioridades e assumir o compromisso de realizar o próximo passo.</p>
+  <div class="table-wrap"><table class="stack" id="t-compromisso">
+    <thead><tr><th>Pergunta</th><th>Minha resposta</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">Qual é meu principal objetivo nos próximos 90 dias?</td><td class="in"></td></tr>
+      <tr><td class="lead">Qual ação vou iniciar imediatamente?</td><td class="in"></td></tr>
+      <tr><td class="lead">Quando vou começar?</td><td class="in"></td></tr>
+      <tr><td class="lead">O que pode me impedir?</td><td class="in"></td></tr>
+      <tr><td class="lead">Como vou lidar com esse obstáculo?</td><td class="in"></td></tr>
+      <tr><td class="lead">Quem pode me apoiar?</td><td class="in"></td></tr>
+      <tr><td class="lead">Quando farei minha próxima revisão?</td><td class="in"></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Minha frase de compromisso</h3>
+  <div class="commit">
+    <textarea data-key="frase" placeholder="Nos próximos 90 dias, eu me comprometo a..."></textarea>
+    <div class="sign">
+      <label>Nome<input data-key="assinatura" autocomplete="name"></label>
+      <label>Data<input data-key="data" type="date"></label>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="reflexao" class="closing">
+  <span class="eyebrow">Etapa 10</span>
+  <h2>Uma última reflexão</h2>
+  <p><strong>Você não precisa ter todas as respostas para começar.</strong></p>
+  <p>Talvez, ao longo dos próximos meses, seus objetivos mudem. Talvez descubra que algo que parecia muito importante já não faz sentido. Talvez surjam novas oportunidades, ou você perceba que precisa aprender algo antes de avançar. Isso faz parte do processo.</p>
+  <p>O que não pode acontecer é deixar sua vida ser conduzida somente pelas urgências, pelas expectativas de outras pessoas ou pelo que aparece no seu caminho.</p>
+  <p>Reserve tempo para pensar. Faça escolhas. Coloque suas decisões na agenda. Acompanhe seus passos.</p>
+  <p class="big">Seus sonhos merecem espaço na sua agenda, e não apenas na sua cabeça.<br><span class="mark">Seu próximo passo não precisa ser grande.</span> Ele precisa ser definido e realizado.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">CADERNO DE MENTORIA · AUTOCONHECIMENTO · PLANEJAMENTO · CARREIRA · AÇÃO</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY = 'caderno-mentoria-v1';
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ data = {}; }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+    var s = document.getElementById('saved');
+    s.textContent = 'Salvo neste navegador às ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) + '.';
+  }
+  function toast(msg){
+    var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  function makeField(td, key){
+    if (td.classList.contains('ck')){
+      var c = document.createElement('input'); c.type = 'checkbox'; c.dataset.key = key;
+      c.setAttribute('aria-label', td.dataset.label || 'Feito');
+      td.appendChild(c);
+    } else {
+      var t = document.createElement('textarea'); t.dataset.key = key; t.rows = 1;
+      t.setAttribute('aria-label', td.dataset.label || 'Resposta');
+      td.appendChild(t);
+    }
+  }
+
+  function buildRow(table, i){
+    var heads = table.querySelectorAll('thead th');
+    var ckCol = table.dataset.ck ? parseInt(table.dataset.ck,10) : -1;
+    var tr = document.createElement('tr');
+    heads.forEach(function(th, c){
+      var td = document.createElement('td');
+      if (c === 0 && table.hasAttribute('data-numbered')){ td.className = 'lead'; td.textContent = 'Semana ' + (i+1); }
+      else td.className = (c === ckCol) ? 'ck' : 'in';
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function labelCells(table){
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function(th){ return th.textContent; });
+    table.querySelectorAll('tbody tr').forEach(function(tr){
+      Array.prototype.forEach.call(tr.children, function(td, c){ td.dataset.label = heads[c] || ''; });
+    });
+  }
+
+  function initTable(table){
+    var tbody = table.tBodies[0];
+    if (table.dataset.empty){
+      var n = Math.max(parseInt(table.dataset.empty,10), data['_rows_' + table.id] || 0);
+      for (var i=0;i<n;i++) tbody.appendChild(buildRow(table, i));
+    }
+    labelCells(table);
+    tbody.querySelectorAll('tr').forEach(function(tr, r){
+      Array.prototype.forEach.call(tr.children, function(td, c){
+        if (td.classList.contains('in') || td.classList.contains('ck')) makeField(td, table.id + ':' + r + ':' + c);
+      });
+    });
+    if (table.hasAttribute('data-addable')){
+      var b = document.createElement('button'); b.className = 'add-row'; b.textContent = '+ Adicionar linha';
+      b.onclick = function(){
+        var r = tbody.rows.length; var tr = buildRow(table, r); tbody.appendChild(tr); labelCells(table);
+        Array.prototype.forEach.call(tr.children, function(td, c){ if (td.classList.contains('in')||td.classList.contains('ck')) makeField(td, table.id+':'+r+':'+c); });
+        data['_rows_' + table.id] = tbody.rows.length; save(); bind(tr);
+        var f = tr.querySelector('textarea'); if (f) f.focus();
+      };
+      table.closest('.table-wrap').insertAdjacentElement('afterend', b);
+    }
+  }
+
+  function initList(ul){
+    ul.querySelectorAll('li').forEach(function(li, i){
+      var id = ul.id + ':' + i;
+      var c = document.createElement('input'); c.type = 'checkbox'; c.id = id; c.dataset.key = id;
+      var l = document.createElement('label'); l.htmlFor = id; l.textContent = li.textContent;
+      li.textContent = ''; li.appendChild(c); li.appendChild(l);
+    });
+  }
+
+  function autosize(t){ t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+  function updateProgress(){
+    document.querySelectorAll('.progress').forEach(function(p){
+      var boxes = document.querySelectorAll('#' + p.dataset.for + ' input[type=checkbox]');
+      var done = Array.prototype.filter.call(boxes, function(b){ return b.checked; }).length;
+      p.querySelector('i').style.width = (boxes.length ? done/boxes.length*100 : 0) + '%';
+      p.querySelector('.txt').textContent = done + ' de ' + boxes.length + ' marcados';
+    });
+  }
+
+  function bind(root){
+    root.querySelectorAll('[data-key]').forEach(function(el){
+      var k = el.dataset.key;
+      if (el.type === 'checkbox'){
+        el.checked = !!data[k];
+        el.addEventListener('change', function(){ data[k] = el.checked; save(); updateProgress(); });
+      } else {
+        if (data[k] != null) el.value = data[k];
+        if (el.tagName === 'TEXTAREA' && el.closest('td')) autosize(el);
+        el.addEventListener('input', function(){ data[k] = el.value; if (el.tagName === 'TEXTAREA' && el.closest('td')) autosize(el); save(); });
+      }
+    });
+  }
+
+  document.querySelectorAll('table[id]').forEach(initTable);
+  document.querySelectorAll('table:not([id])').forEach(labelCells);
+  document.querySelectorAll('ul.checklist').forEach(initList);
+  bind(document);
+  updateProgress();
+  window.addEventListener('load', function(){ document.querySelectorAll('td textarea').forEach(autosize); });
+
+  // Copiar modelos de mensagem
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt = b.parentNode.querySelector('p').textContent;
+      var done = function(){ toast('Mensagem copiada. Agora é só personalizar.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt); done(); });
+      else { fallback(txt); done(); }
+    });
+  });
+  function fallback(txt){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); }
+
+  // Exportar, importar e apagar
+  document.getElementById('export').onclick = function(){
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'minhas-respostas-caderno-de-mentoria.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  };
+  document.getElementById('import').onclick = function(){ document.getElementById('importFile').click(); };
+  document.getElementById('importFile').onchange = function(e){
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { data = JSON.parse(r.result); try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(_){} location.reload(); }
+      catch(err){ toast('Não consegui ler esse arquivo.'); }
+    };
+    r.readAsText(f);
+  };
+  document.getElementById('clear').onclick = function(){
+    if (confirm('Apagar todas as respostas salvas neste navegador? Isso não pode ser desfeito.')){
+      try { localStorage.removeItem(KEY); } catch(e){}
+      location.reload();
+    }
+  };
+
+  // Destacar a seção atual no menu
+  var links = {}; document.querySelectorAll('.nav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
+          var a = links[en.target.id]; if (a){ a.classList.add('active'); var bar = a.parentNode; bar.scrollTo({left: a.offsetLeft - bar.clientWidth/2 + a.offsetWidth/2, behavior:'smooth'}); }
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
